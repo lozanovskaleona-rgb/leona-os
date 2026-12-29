@@ -277,3 +277,12 @@ article .seal{left:5%;top:10%}
 article .seal{display:grid;place-items:center;padding:0;margin:0;appearance:none}
 article .seal svg{display:block;width:100%;height:100%;padding:0;margin:0;background:none;border-radius:0;transform:none}
 article .seal svg{box-shadow:none}
+.legend .boardLink{font:14px system-ui;padding:7px 14px;border:1px solid #ffffff80;border-radius:28px;background:#27192773}
+.legend .boardLink:hover{background:#613526}
+dialog.scrapbook{width:min(1100px,95vw);max-height:95svh}
+.scrapbook article{padding:0 0 14px;text-align:center}
+.scrapbook img{display:block;width:100%;max-height:70svh;object-fit:contain;margin-bottom:14px;background:#311f24}
+.scrapbook a{display:inline-block;padding:10px 18px;border-radius:28px;color:white;background:#803922;text-decoration:none}
+.scrapbook small{margin-left:14px;letter-spacing:1px}
+@media(min-width:681px){#guide [data-section=scrapbook]{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.scrapbook small{display:block;margin:8px auto 0}.legend .boardLink{font-size:12px;padding:7px 10px}}

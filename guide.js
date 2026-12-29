@@ -10,6 +10,7 @@ const destinations=[
  ['passport','Passport',()=>passport()],
  ['create','Make a board',make]]],
  ['The year',[
+ ['scrapbook','One-page board',openScrapbook],
  ['highlights','12 highlights',()=>begin(true)],
  ['nourish','Nourish · July 14',()=>begin(true,'07-14')],
  ['diary','Full diary · '+entries.length,()=>begin(false)],
@@ -99,3 +100,20 @@ function behind(){
 const processLink=document.createElement('button')
 processLink.id='processLink';processLink.textContent='Behind the project ↗';processLink.onclick=behind
 $('#identity').after(processLink)
+
+function openScrapbook(){
+ visit('scrapbook')
+ show('My 2027 scrapbook')
+ win.className='scrapbook'
+ const image=el('img','')
+ image.src=archive.scrapbook
+ image.alt='An open scrapbook with twelve monthly photos, from the flight to San Francisco through Easter at home, a Tokyo internship, turning twenty and skiing in Hokkaido.'
+ const save=el('a','Download PNG ↓')
+ save.href=image.src
+ save.download='Leona-OS-2027.png'
+ el('small','2700 × 1770  ·  3.9 MB')
+}
+const boardLink=action($('.legend'),'One-page board ↓',openScrapbook)
+boardLink.className='boardLink'
+boardLink.setAttribute('aria-haspopup','dialog')
+$('.legend small').remove()
