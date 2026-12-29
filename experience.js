@@ -23,15 +23,36 @@ function stopMic(){clearTimeout(timeout);stream?.getTracks().forEach(t=>t.stop()
 modal.addEventListener("close",stopMic)
 async function listen(b){
  b.disabled=true
+ const status=$('#status')
+ let audio
  try{
- const s=await navigator.mediaDevices.getUserMedia({audio:true})
- if(!modal.open||!b.isConnected){s.getTracks().forEach(t=>t.stop());return}
- stream=s;ctx=new AudioContext();const meter=ctx.createAnalyser();ctx.createMediaStreamSource(s).connect(meter)
- const arr=new Uint8Array(1024);let hits=0
- $('#status').textContent='Blow gently for a moment · sound stays on this device'
- timeout=setTimeout(()=>{stopMic();if(b.isConnected){b.disabled=false;$('#status').textContent='Try again or tap to blow out the candles.'}},8000)
- function check(){if(stream!==s)return;meter.getByteTimeDomainData(arr);hits=arr.reduce((n,v)=>n+(v-128)**2,0)/arr.length>75?hits+1:0;if(hits>8)wish(b);else requestAnimationFrame(check)}check()
- }catch{stopMic();if(b.isConnected)$('#status').textContent='Microphone unavailable. Tap to make your wish.'}
+ // Unlock audio during the tap, before the browser's permission prompt.
+ audio=ctx=new (window.AudioContext||window.webkitAudioContext)()
+ audio.resume().catch(()=>{})
+ const s=await navigator.mediaDevices.getUserMedia({audio:{noiseSuppression:false,echoCancellation:false,autoGainControl:false}})
+ if(!modal.open||!b.isConnected||ctx!==audio){s.getTracks().forEach(t=>t.stop());if(ctx===audio)stopMic();return}
+ stream=s
+ const meter=audio.createAnalyser(),source=audio.createMediaStreamSource(s)
+ source.connect(meter)
+ const arr=new Uint8Array(1024)
+ let since=0
+ status.textContent='Blow gently near the microphone · sound stays on this device'
+ timeout=setTimeout(()=>{stopMic();if(b.isConnected){b.disabled=false;status.textContent='Try again or tap to blow out the candles.'}},10000)
+ if(audio.state!=='running')audio.resume().catch(()=>{})
+ function check(now){
+ if(stream!==s)return
+ meter.getByteTimeDomainData(arr)
+ const power=arr.reduce((n,v)=>n+(v-128)**2,0)/arr.length
+ if(power>36)since=since||now
+ else since=0
+ if(since&&now-since>=150)wish(b)
+ else requestAnimationFrame(check)
+ }
+ requestAnimationFrame(check)
+ }catch{
+ if(ctx===audio)stopMic()
+ if(b.isConnected){b.disabled=false;status.textContent='Microphone unavailable. Tap to make your wish.'}
+ }
 }
 function wish(b){
  stopMic();article.querySelectorAll('button').forEach(t=>t.disabled=true);modal.classList.add('out')
