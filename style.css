@@ -272,3 +272,8 @@ article .seal{left:5%;top:10%}
 
 .tour .film{overflow:clip}
 .binding.close .base{background:#fff8eb}
+
+
+article .seal{display:grid;place-items:center;padding:0;margin:0;appearance:none}
+article .seal svg{display:block;width:100%;height:100%;padding:0;margin:0;background:none;border-radius:0;transform:none}
+article .seal svg{box-shadow:none}

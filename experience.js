@@ -174,7 +174,7 @@ function addSpread(entry,back){
  const im=el('img','',print);im.src=id==='02-04'?archive.first:archive.photos[0];im.alt=title
  }else print.append(frame(pick))
  el('em',city+'　·　'+date(id),print)
- const stamp=action(side,'',()=>passport(()=>readEntry(id,back,true)));stamp.className='seal';stamp.innerHTML='✳<br>Passport<br>2027'
+ const stamp=action(side,'',()=>passport(()=>readEntry(id,back,true)));stamp.className='seal';stamp.setAttribute('aria-label','Passport 2027');stamp.innerHTML='<svg aria-hidden="true" viewBox="0 0 80 80"><path d="M40 11v14M33 18h14M35 13l10 10M35 23l10-10" fill="none" stroke="currentColor" stroke-width="1.8"/><g text-anchor="middle" fill="currentColor" stroke="none" font-family="Georgia,serif" font-style="italic" font-size="15"><text x="40" y="44">Passport</text><text x="40" y="62">2027</text></g></svg>'
  const ticket=action(side,'',()=>{monthIndex=n;win.close();view(true)})
  ticket.className='stub';ticket.innerHTML='<small>YEAR RECAP　 /　 '+id.slice(0,2)+'</small><br>'+names[n]+' ↗'
  const app=({'02-04':5,'02-19':2,'03-17':0,'04-22':6,'07-14':2,'08-29':0,'12-23':6,'12-27':6})[id]??appMap[n]
